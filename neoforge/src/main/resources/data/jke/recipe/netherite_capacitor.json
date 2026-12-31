@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NFN",
+    "CKC",
+    "NRN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "F": {
+      "item": "jke:fuse"
+    },
+    "C": {
+      "item": "jke:netherite_chip"
+    },
+    "K": {
+      "item": "jke:emerald_capacitor"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "jke:netherite_capacitor",
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(Integer.parseInt(property('java_version')))
+    }
+    withSourcesJar()
+}
+
+dependencies {
+    api project(':jke-core')
+
+    testImplementation "org.junit.jupiter:junit-jupiter:${property('junit_version')}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jar {
+    archiveBaseName = 'jke-common'
+}

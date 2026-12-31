@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "jke:iron_capacitor",
+    "jke:gold_capacitor",
+    "jke:diamond_capacitor",
+    "jke:emerald_capacitor",
+    "jke:netherite_capacitor",
+    "jke:nether_star_capacitor",
+    "jke:metallurgic_infuser",
+    "jke:advanced_metallurgic_infuser",
+    "jke:elite_metallurgic_infuser",
+    "jke:ultimate_metallurgic_infuser",
+    "jke:heat_generator",
+    "jke:advanced_heat_generator",
+    "jke:elite_heat_generator",
+    "jke:ultimate_heat_generator",
+    "jke:basic_energy_cable",
+    "jke:advanced_energy_cable",
+    "jke:elite_energy_cable",
+    "jke:ultimate_energy_cable",
+    "jke:copper_ore",
+    "jke:deepslate_copper_ore",
+    "jke:raw_copper_block",
+    "jke:copper_block"
+  ]
+}

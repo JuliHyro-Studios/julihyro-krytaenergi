@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jke:block/nether_star_capacitor"
+    },
+    "facing=south": {
+      "model": "jke:block/nether_star_capacitor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jke:block/nether_star_capacitor",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "jke:block/nether_star_capacitor",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jke:block/advanced_heat_generator"
+    },
+    "facing=east": {
+      "model": "jke:block/advanced_heat_generator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jke:block/advanced_heat_generator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jke:block/advanced_heat_generator",
+      "y": 270
+    }
+  }
+}

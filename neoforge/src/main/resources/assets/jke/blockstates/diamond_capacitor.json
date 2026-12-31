@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jke:block/diamond_capacitor"
+    },
+    "facing=south": {
+      "model": "jke:block/diamond_capacitor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jke:block/diamond_capacitor",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "jke:block/diamond_capacitor",
+      "y": 90
+    }
+  }
+}

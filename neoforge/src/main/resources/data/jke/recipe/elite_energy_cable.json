@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CAC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "jke:advanced_energy_cable"
+    },
+    "A": {
+      "item": "jke:elite_alloy"
+    }
+  },
+  "result": {
+    "id": "jke:elite_energy_cable",
+    "count": 8
+  }
+}

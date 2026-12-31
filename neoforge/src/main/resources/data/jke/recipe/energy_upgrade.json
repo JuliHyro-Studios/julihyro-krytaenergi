@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GRG",
+    "LCL",
+    "GRG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "L": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "C": {
+      "item": "jke:basic_machine_chip"
+    }
+  },
+  "result": {
+    "id": "jke:energy_upgrade",
+    "count": 1
+  }
+}

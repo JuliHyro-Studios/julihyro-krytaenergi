@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DFD",
+    "CHC",
+    "ODO"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "F": {
+      "item": "minecraft:magma_block"
+    },
+    "C": {
+      "item": "jke:elite_machine_chip"
+    },
+    "H": {
+      "item": "jke:advanced_heat_generator"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "jke:elite_heat_generator",
+    "count": 1
+  }
+}

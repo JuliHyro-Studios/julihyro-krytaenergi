@@ -1,0 +1,27 @@
+{
+  "type": "jke:metallurgic_infuser",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond",
+      "count": 2,
+      "slot": "main"
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 2,
+      "slot": "extra_1"
+    },
+    {
+      "item": "jke:silicon",
+      "count": 2,
+      "slot": "extra_2"
+    }
+  ],
+  "result": {
+    "id": "jke:diamond_chip",
+    "count": 1
+  },
+  "energy_fe": 10000,
+  "process_ticks": 100,
+  "min_tier": 2
+}

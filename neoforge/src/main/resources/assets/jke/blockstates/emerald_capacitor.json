@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jke:block/emerald_capacitor"
+    },
+    "facing=south": {
+      "model": "jke:block/emerald_capacitor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jke:block/emerald_capacitor",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "jke:block/emerald_capacitor",
+      "y": 90
+    }
+  }
+}

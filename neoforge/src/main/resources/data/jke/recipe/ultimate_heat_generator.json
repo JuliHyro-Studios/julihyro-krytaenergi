@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NFN",
+    "CHC",
+    "BNB"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "F": {
+      "item": "minecraft:blaze_rod"
+    },
+    "C": {
+      "item": "jke:ultimate_machine_chip"
+    },
+    "H": {
+      "item": "jke:elite_heat_generator"
+    },
+    "B": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "id": "jke:ultimate_heat_generator",
+    "count": 1
+  }
+}

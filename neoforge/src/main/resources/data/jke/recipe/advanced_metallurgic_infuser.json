@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RCR",
+    "CMC",
+    "RBR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "jke:advanced_machine_chip"
+    },
+    "M": {
+      "item": "jke:metallurgic_infuser"
+    },
+    "B": {
+      "item": "jke:fuse"
+    }
+  },
+  "result": {
+    "id": "jke:advanced_metallurgic_infuser",
+    "count": 1
+  }
+}

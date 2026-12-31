@@ -1,0 +1,22 @@
+{
+  "type": "jke:metallurgic_infuser",
+  "ingredients": [
+    {
+      "item": "jke:alloy",
+      "count": 1,
+      "slot": "main"
+    },
+    {
+      "item": "jke:copper_ingot",
+      "count": 1,
+      "slot": "extra_1"
+    }
+  ],
+  "result": {
+    "id": "jke:basic_alloy",
+    "count": 1
+  },
+  "energy_fe": 4000,
+  "process_ticks": 80,
+  "min_tier": 1
+}

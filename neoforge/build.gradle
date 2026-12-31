@@ -1,0 +1,126 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version "${moddev_gradle_version}"
+}
+
+base {
+    archivesName = "${mod_id}-neoforge-${minecraft_version}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(Integer.parseInt(property('java_version')))
+    }
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Modmaven (Mekanism)'
+        url = 'https://modmaven.dev/'
+        content {
+            includeGroup 'mekanism'
+        }
+    }
+    maven {
+        name = 'BlameJared (JEI)'
+        url = 'https://maven.blamejared.com/'
+        content {
+            includeGroup 'mezz.jei'
+        }
+    }
+}
+
+configurations {
+    bundle
+    implementation.extendsFrom(bundle)
+    localRuntime
+    runtimeClasspath.extendsFrom(localRuntime)
+}
+
+dependencies {
+    bundle project(':jke-api')
+    bundle project(':jke-core')
+    bundle project(':common')
+
+    // Optional Mekanism test dependency for runClient ONLY (never bundled in output jar).
+    if (findProperty('enableMekanismTest')?.toString()?.toBoolean()) {
+        localRuntime "mekanism:Mekanism:${mekanism_version}"
+    }
+
+    // Optional JEI integration (compileOnly API - NEVER bundled and NEVER required at runtime).
+    def jeiVer = findProperty('jei_version')?.toString() ?: '19.22.1.316'
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jeiVer}"
+    if (findProperty('enableJeiTest')?.toString()?.toBoolean()) {
+        localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jeiVer}"
+    }
+}
+
+neoForge {
+    version = project.neoforge_version
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        // Group all 4 sourceSets into the single `jke` JPMS module for runClient / runServer.
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+            sourceSet(project(':jke-api').sourceSets.main)
+            sourceSet(project(':jke-core').sourceSets.main)
+            sourceSet(project(':common').sourceSets.main)
+        }
+    }
+}
+
+// Bundle jke-api, jke-core, and common classes into the NeoForge mod jar.
+jar {
+    dependsOn ':jke-api:jar', ':jke-core:jar', ':common:jar'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.bundle.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    manifest {
+        attributes([
+                'Specification-Title'   : project.mod_name,
+                'Specification-Vendor'  : project.mod_author,
+                'Specification-Version' : project.mod_version,
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.mod_version,
+                'Implementation-Vendor' : project.mod_author
+        ])
+    }
+}
+
+// Separate public API jar artifact for addon developers (compileOnly dependency).
+tasks.register('apiJar', Jar) {
+    group = 'build'
+    description = 'Builds the public JKE NeoForge API jar for addon developers.'
+    dependsOn ':jke-api:classes'
+    archiveBaseName = "${mod_id}-neoforge-api-${minecraft_version}"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from project(':jke-api').sourceSets.main.output
+    manifest {
+        attributes([
+                'Automatic-Module-Name': 'com.julihyro.jke.api',
+                'FMLModType'           : 'GAMELIBRARY'
+        ])
+    }
+}
+
+tasks.named('build') {
+    dependsOn 'apiJar'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

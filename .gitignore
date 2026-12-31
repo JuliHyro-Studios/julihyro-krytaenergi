@@ -1,0 +1,23 @@
+# Gradle & build outputs
+.gradle/
+build/
+**/build/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Minecraft run folders
+run/
+**/run/
+runs/
+**/runs/
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local delta zips (nếu để trong thư mục dự án)
+*.zip

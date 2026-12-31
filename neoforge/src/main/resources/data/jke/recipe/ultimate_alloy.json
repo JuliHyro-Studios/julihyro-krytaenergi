@@ -1,0 +1,22 @@
+{
+  "type": "jke:metallurgic_infuser",
+  "ingredients": [
+    {
+      "item": "jke:elite_alloy",
+      "count": 1,
+      "slot": "main"
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1,
+      "slot": "extra_1"
+    }
+  ],
+  "result": {
+    "id": "jke:ultimate_alloy",
+    "count": 1
+  },
+  "energy_fe": 80000,
+  "process_ticks": 200,
+  "min_tier": 4
+}

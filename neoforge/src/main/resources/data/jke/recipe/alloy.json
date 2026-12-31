@@ -1,0 +1,22 @@
+{
+  "type": "jke:metallurgic_infuser",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 1,
+      "slot": "main"
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 2,
+      "slot": "extra_1"
+    }
+  ],
+  "result": {
+    "id": "jke:alloy",
+    "count": 1
+  },
+  "energy_fe": 2000,
+  "process_ticks": 60,
+  "min_tier": 1
+}

@@ -1,0 +1,23 @@
+// Root Gradle orchestrator for Julihyro KrytaEnergi (JKE).
+// Each platform subproject (e.g., neoforge/) owns its own plugin and build configuration.
+
+allprojects {
+    group = property('mod_group_id')
+    version = property('mod_version')
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+tasks.register('buildAll') {
+    group = 'build'
+    description = 'Builds API, core, common, and all enabled platform artifacts.'
+    dependsOn ':jke-api:build', ':jke-core:build', ':common:build', ':neoforge:build'
+}
+
+tasks.register('testCore') {
+    group = 'verification'
+    description = 'Runs unit tests for JKE core and common modules.'
+    dependsOn ':jke-core:test', ':common:test'
+}

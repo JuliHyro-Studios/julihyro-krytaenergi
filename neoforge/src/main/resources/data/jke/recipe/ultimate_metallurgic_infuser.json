@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RCR",
+    "CMC",
+    "RBR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "C": {
+      "item": "jke:ultimate_machine_chip"
+    },
+    "M": {
+      "item": "jke:elite_metallurgic_infuser"
+    },
+    "B": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "jke:ultimate_metallurgic_infuser",
+    "count": 1
+  }
+}

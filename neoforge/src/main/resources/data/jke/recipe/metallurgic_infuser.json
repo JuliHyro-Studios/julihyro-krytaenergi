@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "URI",
+    "FFF"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stone"
+    },
+    "U": {
+      "item": "jke:fuse"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "id": "jke:metallurgic_infuser",
+    "count": 1
+  }
+}

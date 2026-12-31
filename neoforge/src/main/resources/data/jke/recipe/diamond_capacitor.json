@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DFD",
+    "CKC",
+    "DRD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "F": {
+      "item": "jke:fuse"
+    },
+    "C": {
+      "item": "jke:diamond_chip"
+    },
+    "K": {
+      "item": "jke:gold_capacitor"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "jke:diamond_capacitor",
+    "count": 1
+  }
+}

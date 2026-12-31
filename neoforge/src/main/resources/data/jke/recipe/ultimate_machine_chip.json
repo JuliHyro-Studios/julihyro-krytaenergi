@@ -1,0 +1,27 @@
+{
+  "type": "jke:metallurgic_infuser",
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1,
+      "slot": "main"
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 2,
+      "slot": "extra_1"
+    },
+    {
+      "item": "jke:silicon",
+      "count": 2,
+      "slot": "extra_2"
+    }
+  ],
+  "result": {
+    "id": "jke:ultimate_machine_chip",
+    "count": 1
+  },
+  "energy_fe": 40000,
+  "process_ticks": 160,
+  "min_tier": 3
+}

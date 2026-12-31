@@ -1,0 +1,27 @@
+{
+  "type": "jke:metallurgic_infuser",
+  "ingredients": [
+    {
+      "item": "minecraft:nether_star",
+      "count": 1,
+      "slot": "main"
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 2,
+      "slot": "extra_1"
+    },
+    {
+      "item": "jke:silicon",
+      "count": 2,
+      "slot": "extra_2"
+    }
+  ],
+  "result": {
+    "id": "jke:nether_star_chip",
+    "count": 1
+  },
+  "energy_fe": 100000,
+  "process_ticks": 200,
+  "min_tier": 4
+}

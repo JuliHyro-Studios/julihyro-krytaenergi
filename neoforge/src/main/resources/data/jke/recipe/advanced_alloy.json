@@ -1,0 +1,22 @@
+{
+  "type": "jke:metallurgic_infuser",
+  "ingredients": [
+    {
+      "item": "jke:basic_alloy",
+      "count": 1,
+      "slot": "main"
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 1,
+      "slot": "extra_1"
+    }
+  ],
+  "result": {
+    "id": "jke:advanced_alloy",
+    "count": 1
+  },
+  "energy_fe": 12000,
+  "process_ticks": 120,
+  "min_tier": 2
+}

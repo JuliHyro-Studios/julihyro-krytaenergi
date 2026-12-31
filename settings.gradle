@@ -1,0 +1,17 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        maven {
+            name = 'NeoForged'
+            url = 'https://maven.neoforged.net/releases'
+        }
+    }
+}
+
+rootProject.name = 'julihyro-krytaenergi'
+
+include 'jke-api'
+include 'jke-core'
+include 'common'
+include 'neoforge'

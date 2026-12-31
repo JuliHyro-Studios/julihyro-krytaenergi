@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jke:block/elite_metallurgic_infuser"
+    },
+    "facing=east": {
+      "model": "jke:block/elite_metallurgic_infuser",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jke:block/elite_metallurgic_infuser",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jke:block/elite_metallurgic_infuser",
+      "y": 270
+    }
+  }
+}

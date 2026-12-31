@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "PCP",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "minecraft:repeater"
+    },
+    "C": {
+      "item": "jke:iron_chip"
+    }
+  },
+  "result": {
+    "id": "jke:io_upgrade",
+    "count": 1
+  }
+}

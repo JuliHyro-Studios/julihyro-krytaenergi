@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "jke:copper_ore",
+    "jke:deepslate_copper_ore",
+    "jke:raw_copper_block",
+    "jke:copper_block"
+  ]
+}

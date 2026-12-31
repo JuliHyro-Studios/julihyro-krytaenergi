@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GFG",
+    "CKC",
+    "GRG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "F": {
+      "item": "jke:fuse"
+    },
+    "C": {
+      "item": "jke:gold_chip"
+    },
+    "K": {
+      "item": "jke:iron_capacitor"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "jke:gold_capacitor",
+    "count": 1
+  }
+}

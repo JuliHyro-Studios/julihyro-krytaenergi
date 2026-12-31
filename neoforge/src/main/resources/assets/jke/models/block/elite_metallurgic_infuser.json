@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "jke:block/elite_metallurgic_infuser_top",
+    "front": "jke:block/elite_metallurgic_infuser_front",
+    "side": "jke:block/elite_metallurgic_infuser_side"
+  }
+}

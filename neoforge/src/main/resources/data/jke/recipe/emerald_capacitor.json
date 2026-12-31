@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EFE",
+    "CKC",
+    "ERE"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:emerald"
+    },
+    "F": {
+      "item": "jke:fuse"
+    },
+    "C": {
+      "item": "jke:emerald_chip"
+    },
+    "K": {
+      "item": "jke:diamond_capacitor"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "jke:emerald_capacitor",
+    "count": 1
+  }
+}

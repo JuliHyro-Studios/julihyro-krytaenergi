@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RCR",
+    "CMC",
+    "RBR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "item": "jke:elite_machine_chip"
+    },
+    "M": {
+      "item": "jke:advanced_metallurgic_infuser"
+    },
+    "B": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "jke:elite_metallurgic_infuser",
+    "count": 1
+  }
+}
