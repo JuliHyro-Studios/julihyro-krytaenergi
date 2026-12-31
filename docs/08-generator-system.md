@@ -8,11 +8,11 @@ Julihyro KrytaEnergi provides a pure, generator-agnostic abstraction layer in `j
 
 | Class | Module | Responsibility |
 | --- | --- | --- |
-| `IGeneratorSpec` | `jke-api` | Immutable spec contract (id, display name, base buffer, base output rate, supported upgrades, per-card max counts) |
-| `GeneratorSpecBuilder` | `jke-api` | Fluent builder for `IGeneratorSpec` |
-| `AbstractGeneratorProcessor` | `jke-api` | Shared runtime state: energy buffer, output budget, upgrade multipliers (`energy`, `io`, `speed`, `efficiency`, `tank`), ON/OFF toggle, status code |
-| `IGeneratorDisplayDescriptor` | `jke-api` | Loader-agnostic recipe/fuel display contract consumed automatically by JEI |
-| `GeneratorDataRegistry` | `jke-api` | Dispatches `data/<ns>/generators/*.json` by `"generator"` ID and exposes registered display descriptors |
+| [`IGeneratorSpec`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/IGeneratorSpec.java) | `jke-api` | Immutable spec contract (id, display name, base buffer, base output rate, supported upgrades, per-card max counts) |
+| [`GeneratorSpecBuilder`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/GeneratorSpecBuilder.java) | `jke-api` | Fluent builder for [`IGeneratorSpec`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/IGeneratorSpec.java) |
+| [`AbstractGeneratorProcessor`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/AbstractGeneratorProcessor.java) | `jke-api` | Shared runtime state: energy buffer, output budget, upgrade multipliers (`energy`, `io`, `speed`, `efficiency`, `tank`), ON/OFF toggle, status code |
+| [`IGeneratorDisplayDescriptor`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/IGeneratorDisplayDescriptor.java) | `jke-api` | Loader-agnostic recipe/fuel display contract consumed automatically by JEI |
+| [`GeneratorDataRegistry`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/GeneratorDataRegistry.java) | `jke-api` | Dispatches `data/<ns>/generators/*.json` by `"generator"` ID and exposes registered display descriptors |
 
 ## Data-Driven JSON Schema
 
@@ -22,7 +22,7 @@ All generator data files live under:
 data/<namespace>/generators/<name>.json
 ```
 
-The only field parsed by the abstraction loader (`GeneratorDataReloadListener`) is `"generator"`:
+The only field parsed by the abstraction loader ([`GeneratorDataReloadListener`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/generator/GeneratorDataReloadListener.java)) is `"generator"`:
 
 ```json
 {
@@ -34,7 +34,7 @@ The only field parsed by the abstraction loader (`GeneratorDataReloadListener`) 
 }
 ```
 
-Each concrete generator registers a parser handler in `GeneratorDataRegistry` and overrides/extends its own payload schema (for example, `HeatGeneratorFuelRegistry` parses a merged `"fuels": [...]` array of item/tag entries with `fluid_mb` and optional `remainder`).
+Each concrete generator registers a parser handler in [`GeneratorDataRegistry`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/GeneratorDataRegistry.java) and overrides/extends its own payload schema (for example, [`HeatGeneratorFuelRegistry`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/generator/heat/HeatGeneratorFuelRegistry.java) parses a merged `"fuels": [...]` array of item/tag entries with `fluid_mb` and optional `remainder`).
 
 ## Built-in Heat Generator Tiers
 
@@ -57,8 +57,20 @@ Heat Generators reuse JKE's 4 machine chip tiers (`basic_machine_chip` → `ulti
 
 ## Automatic JEI Integration
 
-`JkeJeiPlugin` iterates over `GeneratorDataRegistry.getInstance().getDisplayDescriptors()` and creates a `GenericGeneratorRecipeCategory` for each descriptor automatically, registering its catalysts and entries with zero hardcoded generator logic.
+[`JkeJeiPlugin`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/compat/jei/JkeJeiPlugin.java) iterates over `GeneratorDataRegistry.getInstance().getDisplayDescriptors()` and creates a [`GenericGeneratorRecipeCategory`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/compat/jei/GenericGeneratorRecipeCategory.java) for each descriptor automatically, registering its catalysts and entries with zero hardcoded generator logic.
 
 ---
 
 **Back to:** [Documentation Index](README.md)
+
+## Source Files
+
+- [`AbstractGeneratorProcessor.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/AbstractGeneratorProcessor.java)
+- [`GeneratorDataRegistry.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/GeneratorDataRegistry.java)
+- [`GeneratorSpecBuilder.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/GeneratorSpecBuilder.java)
+- [`IGeneratorDisplayDescriptor.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/IGeneratorDisplayDescriptor.java)
+- [`IGeneratorSpec.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/generator/IGeneratorSpec.java)
+- [`GenericGeneratorRecipeCategory.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/compat/jei/GenericGeneratorRecipeCategory.java)
+- [`JkeJeiPlugin.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/compat/jei/JkeJeiPlugin.java)
+- [`GeneratorDataReloadListener.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/generator/GeneratorDataReloadListener.java)
+- [`HeatGeneratorFuelRegistry.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/generator/heat/HeatGeneratorFuelRegistry.java)

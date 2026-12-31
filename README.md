@@ -12,6 +12,12 @@ Whether you are setting up a compact starter power line or building out a larger
 Julihyro KrytaEnergi 0.1 for Minecraft 1.21.1 is currently in early alpha.
 Features, balance, and internal APIs may change between versions, so back up your worlds before updating or adding the mod to an existing save.
 
+# Links #
+
+- **Source Code**: [GitHub Repository](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/tree/main)
+- **Documentation**: [Developer Docs](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/tree/main/docs)
+- **Bug Reports**: [Issue Tracker](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/issues)
+
 # License #
 
 Julihyro KrytaEnergi is licensed under the MIT License. You may use it in modpacks, reviews, or other content as long as you follow the terms of the license.

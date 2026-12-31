@@ -2,13 +2,13 @@
 
 **Previous:** [02 — Machine System](02-machine-system.md) · **Next:** [04 — Upgrades & Overrides](04-upgrades-and-overrides.md)
 
-This page documents the `jke:metallurgic_infuser` recipe format, slot-pinned matching via `MachineRecipeMatcher`, tier gating (`min_tier`), and how addons can reuse the matching engine for custom machines.
+This page documents the `jke:metallurgic_infuser` recipe format, slot-pinned matching via [`MachineRecipeMatcher`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/machine/MachineRecipeMatcher.java), tier gating (`min_tier`), and how addons can reuse the matching engine for custom machines.
 
 ## 1. Recipe Type & Slot Names
 
 - **Recipe type ID:** `jke:metallurgic_infuser`
-- **Serializer class:** `MetallurgicInfuserRecipeSerializer`
-- **Runtime class:** `MetallurgicInfuserRecipe` (implements `IMachineRecipe` and NeoForge `Recipe<RecipeInput>`)
+- **Serializer class:** [`MetallurgicInfuserRecipeSerializer`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/recipe/MetallurgicInfuserRecipeSerializer.java)
+- **Runtime class:** [`MetallurgicInfuserRecipe`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/recipe/MetallurgicInfuserRecipe.java) (implements [`IMachineRecipe`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/machine/IMachineRecipe.java) and NeoForge `Recipe<RecipeInput>`)
 
 Every ingredient can optionally specify a `"slot"` pin matching one of the three named slots:
 
@@ -18,7 +18,7 @@ Every ingredient can optionally specify a `"slot"` pin matching one of the three
 | `"extra_1"` | Shared yellow `EXTRA 1` slot (`0`) |
 | `"extra_2"` | Shared yellow `EXTRA 2` slot (`1`) |
 
-If `"slot"` is omitted, `MachineRecipeMatcher` treats that ingredient as shapeless and matches it against any remaining unpinned slot.
+If `"slot"` is omitted, [`MachineRecipeMatcher`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/machine/MachineRecipeMatcher.java) treats that ingredient as shapeless and matches it against any remaining unpinned slot.
 
 ## 2. Example Recipe JSON
 
@@ -60,10 +60,17 @@ Place datapack recipes under `data/<namespace>/recipe/<name>.json`:
 - Capacitor chips (`iron_chip`, `gold_chip`, `diamond_chip`, `emerald_chip`, `netherite_chip`, `nether_star_chip`) use metal/gem in `"main"`, `minecraft:redstone` in `"extra_1"`, and `#c:silicon` in `"extra_2"`.
 - Machine chips (`basic_machine_chip`, `advanced_machine_chip`, `elite_machine_chip`, `ultimate_machine_chip`) use metal/gem in `"main"`, `minecraft:lapis_lazuli` in `"extra_1"`, and `#c:silicon` in `"extra_2"`.
 
-## 4. Reusing `MachineRecipeMatcher` in Addons
+## 4. Reusing [`MachineRecipeMatcher`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/machine/MachineRecipeMatcher.java) in Addons
 
-`MachineRecipeMatcher` lives in `jke-api` and has zero NeoForge dependency. Custom machines can implement `IMachineRecipe` with their own slot name list (for example `List.of("main", "extra_1", "extra_2")` or `List.of("catalyst", "input_a", "input_b")`) and call `MachineRecipeMatcher.computeConsumption(...)` to validate both slot pins and counts atomically before starting or completing a craft.
+[`MachineRecipeMatcher`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/machine/MachineRecipeMatcher.java) lives in `jke-api` and has zero NeoForge dependency. Custom machines can implement [`IMachineRecipe`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/machine/IMachineRecipe.java) with their own slot name list (for example `List.of("main", "extra_1", "extra_2")` or `List.of("catalyst", "input_a", "input_b")`) and call `MachineRecipeMatcher.computeConsumption(...)` to validate both slot pins and counts atomically before starting or completing a craft.
 
 ---
 
 **Previous:** [02 — Machine System](02-machine-system.md) · **Next:** [04 — Upgrades & Overrides](04-upgrades-and-overrides.md)
+
+## Source Files
+
+- [`IMachineRecipe.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/machine/IMachineRecipe.java)
+- [`MachineRecipeMatcher.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/jke-api/src/main/java/com/julihyro/jke/api/machine/MachineRecipeMatcher.java)
+- [`MetallurgicInfuserRecipe.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/recipe/MetallurgicInfuserRecipe.java)
+- [`MetallurgicInfuserRecipeSerializer.java`](https://github.com/JuliHyro-Studios/julihyro-krytaenergi/blob/main/neoforge/src/main/java/com/julihyro/jke/neoforge/recipe/MetallurgicInfuserRecipeSerializer.java)
